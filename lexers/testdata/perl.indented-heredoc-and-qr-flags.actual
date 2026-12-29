@@ -6,4 +6,5 @@ my $re = qr/^\d+$/i;
 my $braces = qr{a/b}x;
 my $parens = qr(a|b)msix;
 my $plain = qr/x/;
+my $nested = qr{a\d{2}}i if $x;
 $line =~ $re;

@@ -78,7 +78,7 @@
       <rule pattern="(?:m|(?:(?&lt;![\w)\]}/]\s*)|(?&lt;=\}[ \t]*\r?\n\s*)|(?&lt;=(?&lt;![\w$@%&amp;&gt;-])(?:split|grep|map|if|unless|while|until|and|or|xor|not|return|when|print|say|x)\s*)))/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="(?:m|qr)(?=[/!\\{&lt;\[(@%$])">
+      <rule pattern="m(?=[/!\\{&lt;\[(@%$])">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
@@ -168,23 +168,30 @@
       <rule pattern="&lt;(?!=&gt;)([^\s&gt;]+)&gt;">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="(q|qq|qw|qr|qx)\{">
+      <rule pattern="qr(?=[{(\[&lt;])">
+        <token type="LiteralStringOther"/>
+        <push state="qr-string"/>
+      </rule>
+      <rule pattern="qr([^\w\s])(\\[\s\S]|(?!\1)[^\\])*\1[acdgilmnopsux]*">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="(q|qq|qw|qx)\{">
         <token type="LiteralStringOther"/>
         <push state="cb-string"/>
       </rule>
-      <rule pattern="(q|qq|qw|qr|qx)\(">
+      <rule pattern="(q|qq|qw|qx)\(">
         <token type="LiteralStringOther"/>
         <push state="rb-string"/>
       </rule>
-      <rule pattern="(q|qq|qw|qr|qx)\[">
+      <rule pattern="(q|qq|qw|qx)\[">
         <token type="LiteralStringOther"/>
         <push state="sb-string"/>
       </rule>
-      <rule pattern="(q|qq|qw|qr|qx)\&lt;">
+      <rule pattern="(q|qq|qw|qx)\&lt;">
         <token type="LiteralStringOther"/>
         <push state="lt-string"/>
       </rule>
-      <rule pattern="(q|qq|qw|qr|qx)([\W_])(.|\n)*?\2">
+      <rule pattern="(q|qq|qw|qx)([\W_])(.|\n)*?\2">
         <token type="LiteralStringOther"/>
       </rule>
       <rule pattern="(package)(\s+)([a-zA-Z_]\w*(?:::[a-zA-Z_]\w*)*)">
@@ -223,6 +230,31 @@
       <rule pattern="(?=\w)">
         <token type="Name"/>
         <push state="name"/>
+      </rule>
+    </state>
+    <state name="qr-string">
+      <rule pattern="\{">
+        <token type="LiteralStringOther"/>
+        <push state="cb-string"/>
+      </rule>
+      <rule pattern="\(">
+        <token type="LiteralStringOther"/>
+        <push state="rb-string"/>
+      </rule>
+      <rule pattern="\[">
+        <token type="LiteralStringOther"/>
+        <push state="sb-string"/>
+      </rule>
+      <rule pattern="&lt;">
+        <token type="LiteralStringOther"/>
+        <push state="lt-string"/>
+      </rule>
+      <rule pattern="[acdgilmnopsux]+">
+        <token type="LiteralStringOther"/>
+        <pop depth="1"/>
+      </rule>
+      <rule>
+        <pop depth="1"/>
       </rule>
     </state>
     <state name="cb-string">
