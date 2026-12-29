@@ -78,7 +78,7 @@
       <rule pattern="(?:m|(?:(?&lt;![\w)\]}/]\s*)|(?&lt;=\}[ \t]*\r?\n\s*)|(?&lt;=(?&lt;![\w$@%&amp;&gt;-])(?:split|grep|map|if|unless|while|until|and|or|xor|not|return|when|print|say|x)\s*)))/(\\\\|\\[^\\]|[^\\/\n])*/[gcimosx]*">
         <token type="LiteralStringRegex"/>
       </rule>
-      <rule pattern="m(?=[/!\\{&lt;\[(@%$])">
+      <rule pattern="(?:m|qr)(?=[/!\\{&lt;\[(@%$])">
         <token type="LiteralStringRegex"/>
         <push state="balanced-regex"/>
       </rule>
@@ -99,6 +99,17 @@
           <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="LiteralStringDelimiter"/>
+          <token type="LiteralString"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="Text"/>
+        </bygroups>
+      </rule>
+      <rule pattern="(&lt;&lt;~)([\&#39;&#34;]?)([a-zA-Z_]\w*)(\2;?\n.*?\n)([ \t]*)(\3)(\n)">
+        <bygroups>
+          <token type="LiteralString"/>
+          <token type="LiteralString"/>
+          <token type="LiteralStringDelimiter"/>
+          <token type="LiteralString"/>
           <token type="LiteralString"/>
           <token type="LiteralStringDelimiter"/>
           <token type="Text"/>
