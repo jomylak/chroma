@@ -1,0 +1,6 @@
+declare module "express-serve-static-core" {
+  interface Request {}
+}
+declare module "lodash" {
+  export function chunk(): void;
+}

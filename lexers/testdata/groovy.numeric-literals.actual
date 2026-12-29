@@ -1,0 +1,8 @@
+def mask = 0b1010_0101
+def million = 1_000_000L
+def big = 1.5G
+def hex = 0xCAFE_BABE
+def exp = 1e3d + 2.5e-3 + 1E+2
+def single = 1f
+def bigInt = 10G
+def range = 0..<3

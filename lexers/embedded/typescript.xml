@@ -410,11 +410,11 @@
       >
         <token type="NameBuiltin" />
       </rule>
-      <rule pattern="\b(module)(\s+)(&quot;[\w\./@]+&quot;)(\s+)">
+      <rule pattern="\b(module)(\s+)(&quot;[\w\./@-]+&quot;)(\s+)">
         <bygroups>
           <token type="KeywordReserved" />
           <token type="Text" />
-          <token type="NameOther" />
+          <token type="LiteralStringDouble" />
           <token type="Text" />
         </bygroups>
         <push state="slashstartsregex" />

@@ -140,6 +140,9 @@
         <token type="Operator"/>
         <push state="typeparam"/>
       </rule>
+      <rule pattern="\.[0-9]+(?:_+[0-9]+)*(?:[eE][+-]?[0-9]+(?:_+[0-9]+)*)?[fFdD]?">
+        <token type="LiteralNumberFloat"/>
+      </rule>
       <rule pattern="[(){};,.#]">
         <token type="Operator"/>
       </rule>

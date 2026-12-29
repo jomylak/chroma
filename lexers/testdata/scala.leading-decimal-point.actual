@@ -1,0 +1,5 @@
+val half = .5
+val small = .5e-3
+val single = .25f
+val sum = a + .75
+val chained = 0.5.toInt
