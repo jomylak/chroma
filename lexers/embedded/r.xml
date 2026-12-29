@@ -24,7 +24,7 @@
       <rule pattern="0[xX][a-fA-F0-9]+([pP][0-9]+)?[Li]?">
         <token type="LiteralNumberHex"/>
       </rule>
-      <rule pattern="[+-]?([0-9]+(\.[0-9]+)?|\.[0-9]+|\.)([eE][+-]?[0-9]+)?[Li]?">
+      <rule pattern="[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+|\.)([eE][+-]?[0-9]+)?[Li]?">
         <token type="LiteralNumber"/>
       </rule>
     </state>

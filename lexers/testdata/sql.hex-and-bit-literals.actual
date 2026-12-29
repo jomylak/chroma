@@ -1,0 +1,1 @@
+SELECT 0x1F, X'1F', B'101', 0xdeadBEEF, x1, max(a), 5.;

@@ -69,6 +69,13 @@
       <rule pattern="[0-9]+">
         <token type="LiteralNumberInteger"/>
       </rule>
+      <rule pattern="([bBxX])(&#39;)">
+        <bygroups>
+          <token type="LiteralStringAffix"/>
+          <token type="LiteralStringSingle"/>
+        </bygroups>
+        <push state="string"/>
+      </rule>
       <rule pattern="((?:_[a-z0-9]+)?)(&#39;)">
         <bygroups>
           <token type="LiteralStringAffix"/>
@@ -85,6 +92,9 @@
       </rule>
       <rule pattern="`(?:``|[^`])*`">
         <token type="LiteralStringName"/>
+      </rule>
+      <rule pattern=":=">
+        <token type="Operator"/>
       </rule>
       <rule pattern="[+*/&lt;&gt;=~!@#%^&amp;|`?-]">
         <token type="Operator"/>
